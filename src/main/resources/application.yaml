@@ -1,0 +1,35 @@
+logging:
+  level:
+    root: INFO
+    com.mbb: TRACE
+
+server:
+  port: 8880
+
+spring:
+  application:
+    name: test
+
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:sqlserver://127.0.0.1:1433;encrypt=true;trustServerCertificate=true;databaseName=mbb_testdb
+    username: sa
+    password: Password!
+    driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+    jpa:
+      database-platform: org.hibernate.dialect.SQLServerDialect
+      show-sql: true
+      hibernate:
+        ddl-auto: update
+      properties:
+        hibernate:
+          format_sql: true
+
+  liquibase:
+    change-log: classpath:db/db.changelog-master.yml
+
+
+application:
+  external-api:
+    ip-address: https://dummyjson.com/ip

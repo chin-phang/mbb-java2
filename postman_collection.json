@@ -1,0 +1,96 @@
+{
+	"info": {
+		"_postman_id": "3da2f8bc-68f8-43c4-a4e1-e54d9a4a7da3",
+		"name": "MBB Assessment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40016599"
+	},
+	"item": [
+		{
+			"name": "updateTransaction",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"trxRefNo\": \"A48DE5E9-6E21-46A2-AACB-1FEB8EF22B64\",\r\n   \"accountNo\": \"8872838283\",\r\n   \"trxAmount\": 1123.00,\r\n   \"description\": \"ATM WITHDRWAL\",\r\n   \"trxDate\": \"2019-09-11\",\r\n   \"trxTime\": \"11:11:11\",\r\n   \"customerId\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8880/api/v1/transaction",
+					"host": [
+						"localhost"
+					],
+					"port": "8880",
+					"path": [
+						"api",
+						"v1",
+						"transaction"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getAllTransactions",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8880/api/v1/transactions?customerId=1&description=withdrwal&accountNo=8872838283,8872838299&page=0&size=10&sort=createdAt,desc&startDate=2019-09-11&maxAmount=1123.00",
+					"host": [
+						"localhost"
+					],
+					"port": "8880",
+					"path": [
+						"api",
+						"v1",
+						"transactions"
+					],
+					"query": [
+						{
+							"key": "customerId",
+							"value": "1"
+						},
+						{
+							"key": "description",
+							"value": "withdrwal"
+						},
+						{
+							"key": "accountNo",
+							"value": "8872838283,8872838299"
+						},
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						},
+						{
+							"key": "sort",
+							"value": "createdAt,desc"
+						},
+						{
+							"key": "startDate",
+							"value": "2019-09-11"
+						},
+						{
+							"key": "maxAmount",
+							"value": "1123.00"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
